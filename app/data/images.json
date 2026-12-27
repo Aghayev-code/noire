@@ -27,15 +27,26 @@
     "title": "Espresso",
     "alt": "Espresso with thick crema in a black stoneware cup",
     "ratio": "4 / 5",
-    "height": 0,
-    "widths": []
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ]
   },
   "noire-cappuccino-latte-art-macro-1x1": {
     "title": "Latte art",
     "alt": "Rosetta latte art in a cream cup, seen from above",
     "ratio": "1 / 1",
-    "height": 0,
-    "widths": []
+    "height": 2000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2000
+    ]
   },
   "noire-interior-architecture-afternoon-16x9": {
     "title": "Interior",
