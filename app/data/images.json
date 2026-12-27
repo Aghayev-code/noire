@@ -65,8 +65,14 @@
     "title": "Fresh roast",
     "alt": "Freshly roasted coffee beans in a cooling tray",
     "ratio": "3 / 2",
-    "height": 0,
-    "widths": []
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ]
   },
   "noire-signature-first-light-4x5": {
     "title": "Signature, 8 a.m.: First Light",
