@@ -1,0 +1,36 @@
+{
+  "name": "noire",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "images": "node scripts/images.mjs",
+    "images:check": "node scripts/check-images.mjs",
+    "dev": "react-router dev",
+    "build": "react-router build && node scripts/postbuild.mjs",
+    "build:link": "bash -c 'vite build -c vite.link.config.ts --mode link && sed -i \"s| crossorigin||g\" build/link/index.html && mkdir -p build/link/img && cp public/img/*-{800,1333,1598,1672,1999,2000}.webp build/link/img/'",
+    "build:pages": "SITE_BASE=/noire/ VITE_SITE_URL=https://aghayev-code.github.io/noire npm run build",
+    "preview": "node scripts/serve.mjs",
+    "typecheck": "react-router typegen && tsc --noEmit",
+    "test": "playwright test --trace off --reporter=line"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource/gloock": "^6.0.0",
+    "@react-router/node": "^8.5.5",
+    "isbot": "^5.2.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "@react-router/dev": "^8.5.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

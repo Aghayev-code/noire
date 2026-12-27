@@ -1,0 +1,197 @@
+{
+  "noire-hero-espresso-bar-morning-16x9": {
+    "title": "Hero, desktop",
+    "alt": "Morning sun crossing the dark oak espresso bar at NOIRÉ",
+    "ratio": "16 / 9",
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200,
+      1672
+    ]
+  },
+  "noire-hero-espresso-bar-morning-2x3": {
+    "title": "Hero, phone",
+    "alt": "The NOIRÉ espresso bar in morning light",
+    "ratio": "2 / 3",
+    "height": 2000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1333
+    ]
+  },
+  "noire-espresso-extraction-closeup-4x5": {
+    "title": "Espresso",
+    "alt": "Espresso with thick crema in a black stoneware cup",
+    "ratio": "4 / 5",
+    "height": 0,
+    "widths": []
+  },
+  "noire-cappuccino-latte-art-macro-1x1": {
+    "title": "Latte art",
+    "alt": "Rosetta latte art in a cream cup, seen from above",
+    "ratio": "1 / 1",
+    "height": 0,
+    "widths": []
+  },
+  "noire-interior-architecture-afternoon-16x9": {
+    "title": "Interior",
+    "alt": "The NOIRÉ interior: a dark oak counter in a tall cream room",
+    "ratio": "16 / 9",
+    "height": 1125,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2000
+    ]
+  },
+  "noire-coffee-beans-fresh-roast-3x2": {
+    "title": "Fresh roast",
+    "alt": "Freshly roasted coffee beans in a cooling tray",
+    "ratio": "3 / 2",
+    "height": 0,
+    "widths": []
+  },
+  "noire-signature-first-light-4x5": {
+    "title": "Signature, 8 a.m.: First Light",
+    "alt": "First Light, a flat white finished with honey",
+    "ratio": "4 / 5",
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ]
+  },
+  "noire-signature-midday-tonic-4x5": {
+    "title": "Signature, noon: Midday Tonic",
+    "alt": "Midday Tonic, espresso over tonic with grapefruit peel",
+    "ratio": "4 / 5",
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ]
+  },
+  "noire-signature-slow-black-4x5": {
+    "title": "Signature, 4 p.m.: Slow Black",
+    "alt": "Slow Black, cold brew over a clear block of ice",
+    "ratio": "4 / 5",
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ]
+  },
+  "noire-signature-after-dark-4x5": {
+    "title": "Signature, 8 p.m.: After Dark",
+    "alt": "After Dark, espresso and cacao under a layer of cream",
+    "ratio": "4 / 5",
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ]
+  },
+  "noire-barista-pour-over-4x5": {
+    "title": "Barista",
+    "alt": "A barista pouring water over a filter cone",
+    "ratio": "4 / 5",
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ]
+  },
+  "noire-roaster-hands-sample-3x2": {
+    "title": "Roaster's hands",
+    "alt": "A roaster checking the colour of a sample of beans",
+    "ratio": "3 / 2",
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ]
+  },
+  "noire-cupping-table-3x2": {
+    "title": "Cupping table",
+    "alt": "Cupping bowls and trays of green coffee on an oak table",
+    "ratio": "3 / 2",
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ]
+  },
+  "noire-packaging-brand-still-life-4x5": {
+    "title": "Packaging",
+    "alt": "Cream and black NOIRÉ coffee bags with paper cups",
+    "ratio": "4 / 5",
+    "height": 1998,
+    "widths": [
+      480,
+      800,
+      1200,
+      1598
+    ]
+  },
+  "noire-cup-saucer-detail-1x1": {
+    "title": "Cup and saucer",
+    "alt": "An empty cream cup and saucer in evening light",
+    "ratio": "1 / 1",
+    "height": 2000,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      2000
+    ]
+  },
+  "noire-exterior-dusk-3x2": {
+    "title": "Exterior at dusk",
+    "alt": "NOIRÉ from the street at dusk, windows lit",
+    "ratio": "3 / 2",
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ]
+  },
+  "noire-pastries-counter-3x2": {
+    "title": "Pastries",
+    "alt": "A croissant, cardamom knot and loaf cake on black stone",
+    "ratio": "3 / 2",
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1800,
+      1999
+    ]
+  }
+}

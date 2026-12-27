@@ -1,0 +1,124 @@
+{
+ "project": "NOIRÉ",
+ "assets": [
+  {
+   "file": "noire-hero-espresso-bar-morning-16x9.png",
+   "ratio": "16:9",
+   "title": "Hero, desktop",
+   "section": "Home: hero",
+   "alt": "Morning sun crossing the dark oak espresso bar at NOIRÉ"
+  },
+  {
+   "file": "noire-hero-espresso-bar-morning-2x3.png",
+   "ratio": "2:3",
+   "title": "Hero, phone",
+   "section": "Home: hero below 768px",
+   "alt": "The NOIRÉ espresso bar in morning light"
+  },
+  {
+   "file": "noire-espresso-extraction-closeup-4x5.png",
+   "ratio": "4:5",
+   "title": "Espresso",
+   "section": "Home: brand introduction; Menu: Espresso",
+   "alt": "Espresso with thick crema in a black stoneware cup"
+  },
+  {
+   "file": "noire-cappuccino-latte-art-macro-1x1.png",
+   "ratio": "1:1",
+   "title": "Latte art",
+   "section": "Home: coffee philosophy (preparation)",
+   "alt": "Rosetta latte art in a cream cup, seen from above"
+  },
+  {
+   "file": "noire-interior-architecture-afternoon-16x9.png",
+   "ratio": "16:9",
+   "title": "Interior",
+   "section": "Home: our space",
+   "alt": "The NOIRÉ interior: a dark oak counter in a tall cream room"
+  },
+  {
+   "file": "noire-coffee-beans-fresh-roast-3x2.png",
+   "ratio": "3:2",
+   "title": "Fresh roast",
+   "section": "Home: coffee philosophy (roasting); Our Story: roasting",
+   "alt": "Freshly roasted coffee beans in a cooling tray"
+  },
+  {
+   "file": "noire-signature-first-light-4x5.png",
+   "ratio": "4:5",
+   "title": "Signature, 8 a.m.: First Light",
+   "section": "Home: signature menu; Menu: Signature Drinks",
+   "alt": "First Light, a flat white finished with honey"
+  },
+  {
+   "file": "noire-signature-midday-tonic-4x5.png",
+   "ratio": "4:5",
+   "title": "Signature, noon: Midday Tonic",
+   "section": "Home: signature menu; Menu: Signature Drinks",
+   "alt": "Midday Tonic, espresso over tonic with grapefruit peel"
+  },
+  {
+   "file": "noire-signature-slow-black-4x5.png",
+   "ratio": "4:5",
+   "title": "Signature, 4 p.m.: Slow Black",
+   "section": "Home: signature menu; Menu: Cold Coffee",
+   "alt": "Slow Black, cold brew over a clear block of ice"
+  },
+  {
+   "file": "noire-signature-after-dark-4x5.png",
+   "ratio": "4:5",
+   "title": "Signature, 8 p.m.: After Dark",
+   "section": "Home: signature menu; Menu: Signature Drinks",
+   "alt": "After Dark, espresso and cacao under a layer of cream"
+  },
+  {
+   "file": "noire-barista-pour-over-4x5.png",
+   "ratio": "4:5",
+   "title": "Barista",
+   "section": "Our Story: people behind the coffee; Menu: Filter Coffee",
+   "alt": "A barista pouring water over a filter cone"
+  },
+  {
+   "file": "noire-roaster-hands-sample-3x2.png",
+   "ratio": "3:2",
+   "title": "Roaster's hands",
+   "section": "Our Story: people behind the coffee",
+   "alt": "A roaster checking the colour of a sample of beans"
+  },
+  {
+   "file": "noire-cupping-table-3x2.png",
+   "ratio": "3:2",
+   "title": "Cupping table",
+   "section": "Our Story: coffee sourcing",
+   "alt": "Cupping bowls and trays of green coffee on an oak table"
+  },
+  {
+   "file": "noire-packaging-brand-still-life-4x5.png",
+   "ratio": "4:5",
+   "title": "Packaging",
+   "section": "Home: before the newsletter; Our Story: opening",
+   "alt": "Cream and black NOIRÉ coffee bags with paper cups"
+  },
+  {
+   "file": "noire-cup-saucer-detail-1x1.png",
+   "ratio": "1:1",
+   "title": "Cup and saucer",
+   "section": "Contact: opening; Home: newsletter",
+   "alt": "An empty cream cup and saucer in evening light"
+  },
+  {
+   "file": "noire-exterior-dusk-3x2.png",
+   "ratio": "3:2",
+   "title": "Exterior at dusk",
+   "section": "Home: visit us; Contact: location",
+   "alt": "NOIRÉ from the street at dusk, windows lit"
+  },
+  {
+   "file": "noire-pastries-counter-3x2.png",
+   "ratio": "3:2",
+   "title": "Pastries",
+   "section": "Menu: Pastries",
+   "alt": "A croissant, cardamom knot and loaf cake on black stone"
+  }
+ ]
+}
