@@ -1,0 +1,1 @@
+import{i as e}from"./site-BTZQPwKH.js";import{t}from"./jsx-runtime-w1gPPJDd.js";var n=t(),r=()=>n.jsx(`ul`,{children:e.map(e=>n.jsx(`li`,{children:n.jsx(`a`,{className:`link`,href:e.href,target:`_blank`,rel:`noreferrer`,children:e.label})},e.label))});export{r as t};
