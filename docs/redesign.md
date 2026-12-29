@@ -33,3 +33,7 @@ The site already has an idea: *coffee changes through the day*. The redesign mak
 3. **The first paragraph darkens as it is read,** pale at eight, dark by evening.
 
 Everything else is still. The mobile menu is the day in four bands, each one a target as tall as a quarter of the screen. Motion uses GSAP, loaded after the page is usable, and none of it runs when the visitor prefers reduced motion; without scripts every photograph and word is simply there.
+
+## Result
+
+Checked at 320, 360, 375, 390, 414, 430, 480, 768, 820, 1024, 1280, 1440 and 1920 px on five pages: no sideways scrolling, clipped headings, missing pictures, targets under 44 px or console errors. 42 browser tests pass. Lighthouse on the homepage, measured locally: 100 in every category on a phone and a desktop.

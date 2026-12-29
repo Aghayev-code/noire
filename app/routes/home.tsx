@@ -16,7 +16,7 @@ const opening = "Coffee changes through the day, and so does the room it is drun
 function Opening() {
   const ref = useRef<HTMLParagraphElement>(null);
   useMotion(ref, "(min-width: 1px)", (gsap, root) => {
-    gsap.fromTo("span", { opacity: 0.3 }, { opacity: 1, ease: "none", stagger: 0.4, scrollTrigger: { trigger: root, start: "top 88%", end: "bottom 62%", scrub: true } });
+    gsap.fromTo("span", { opacity: 0.52 }, { opacity: 1, ease: "none", stagger: 0.4, scrollTrigger: { trigger: root, start: "top 88%", end: "bottom 62%", scrub: true } });
   });
   return <p ref={ref} className="intro-text">{opening.split(" ").map((w, i) => <span key={i}>{w} </span>)}</p>;
 }

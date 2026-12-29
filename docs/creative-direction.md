@@ -51,10 +51,10 @@ This idea makes the difficult decisions. It sets the order of sections, the ligh
 
 ## Motion
 
-- Photographs uncover once, from the side the light comes from, over 900ms.
+- Updated by `redesign.md`: the four drinks are uncovered hour by hour, light crosses the wall of the room, the first paragraph darkens as it is read.
+- A few photographs uncover once, from the side the light comes from, over 900ms.
 - The page ground changes in flat bands from hour to hour, so text is always readable.
 - Page changes cross-fade over 350ms, and the wordmark holds still.
-- Hover moves a photograph by 2% at most.
 - With reduced motion switched on, everything appears at once.
 
 There is no scroll hijacking, cursor effect or loading screen.

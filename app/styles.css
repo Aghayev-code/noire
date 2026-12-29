@@ -170,7 +170,7 @@ html:has(dialog[open]) { overflow: clip; }
 /* Home: signature drinks. On a phone, a strip with the hour written on the plaster. */
 .signature { padding-top: calc(var(--space) + 40px); }
 .signature-head { padding-bottom: 40px; }
-.signature-strip { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 84vw; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: var(--margin); scroll-padding-inline: var(--margin); }
+.signature-strip { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 84vw; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: var(--margin); scroll-padding-inline: var(--margin); }
 .signature-strip li { position: relative; scroll-snap-align: start; }
 .signature-strip .photo img { object-position: 50% 100%; }
 .signature-text { padding-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: baseline; }
@@ -224,7 +224,7 @@ html:has(dialog[open]) { overflow: clip; }
 @media (min-width: 768px) {
   .room { height: auto; aspect-ratio: 16 / 9; }
   .room-frame { width: 100%; height: 100%; transform: none; }
-  .room .display { left: 22.6%; top: 20%; font-size: 4.5vw; }
+  .room .display { left: 22.6%; top: 20%; font-size: 4.2vw; }
   .space-text { grid-column: 7 / -1; padding-block: 64px var(--space); }
 }
 
