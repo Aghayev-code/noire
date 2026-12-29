@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { pages, site } from "../data/site";
+import { useReturning } from "../lib/motion";
+import { OpenNow } from "./Hours";
 
 export function Header({ overPhoto }: { overPhoto: boolean }) {
+  const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  useReturning(header, pathname);
 
   useEffect(() => dialog.current?.close(), [pathname]);
 
@@ -17,8 +21,11 @@ export function Header({ overPhoto }: { overPhoto: boolean }) {
     return () => wide.removeEventListener("change", close);
   }, []);
 
+  // On the menu the category bar already follows the reader, so the header stays at the top there.
+  const kind = overPhoto ? "header-over" : pathname.startsWith("/menu") ? "header-still" : "";
+
   return (
-    <header className={`header ${overPhoto ? "header-over" : ""}`}>
+    <header ref={header} className={`header ${kind}`}>
       <Link to="/" viewTransition className="logo" aria-label={`${site.name}, home`}>{site.name}</Link>
       <nav className="header-nav" aria-label="Main">
         {pages.map((p) => <NavLink key={p.to} to={p.to} viewTransition className="link">{p.label}</NavLink>)}
@@ -37,12 +44,16 @@ export function Header({ overPhoto }: { overPhoto: boolean }) {
           <Link to="/" viewTransition className="logo" onClick={() => dialog.current?.close()}>{site.name}</Link>
           <button type="button" className="menu-button" onClick={() => dialog.current?.close()}>Close</button>
         </div>
+        {/* The day in four bands, from morning to evening. */}
         <nav aria-label="Main, small screens">
           {[{ to: "/", label: "Home" }, ...pages].map((p) => (
-            <NavLink key={p.to} to={p.to} end={p.to === "/"} viewTransition onClick={() => dialog.current?.close()}>{p.label}</NavLink>
+            <NavLink key={p.to} to={p.to} end={p.to === "/"} viewTransition onClick={() => dialog.current?.close()}><span>{p.label}</span></NavLink>
           ))}
         </nav>
-        <p>{site.address.join(", ")}</p>
+        <div className="mobile-foot">
+          <OpenNow />
+          <p>{site.address.join(", ")}</p>
+        </div>
       </dialog>
     </header>
   );

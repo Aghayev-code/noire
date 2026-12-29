@@ -10,8 +10,10 @@ type Props = {
   sizes: string;
   /** Alternative crop for narrow screens, used once it has been supplied. */
   phone?: string;
-  /** Loads at once and skips the reveal. For the first image on a page. */
+  /** Loads at once. For the first image on a page. */
   priority?: boolean;
+  /** Uncovered once, from the window side, when it is scrolled into view. For a few large photographs. */
+  reveal?: boolean;
   className?: string;
 };
 
@@ -19,11 +21,14 @@ type Props = {
 const linkBuild = import.meta.env.MODE === "link";
 const img = `${import.meta.env.BASE_URL}img`;
 
+/** Phones, and tablets held upright: the tall crop. The hero in styles.css uses the same condition. */
+const narrow = "(max-width: 767px), (max-width: 1100px) and (orientation: portrait)";
+
 const widths = (name: string) => library[name].widths.filter((w, i, all) => !linkBuild || w === 800 || i === all.length - 1);
 
 const set = (name: string, type: string) => widths(name).map((w) => `${img}/${name}-${w}.${type} ${w}w`).join(", ");
 
-export function Photo({ name, sizes, phone, priority, className = "" }: Props) {
+export function Photo({ name, sizes, phone, priority, reveal, className = "" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const entry = library[name];
   if (!entry) throw new Error(`Unknown image: ${name}`);
@@ -31,7 +36,7 @@ export function Photo({ name, sizes, phone, priority, className = "" }: Props) {
   // Hidden only once scripts run, and only below the fold, so nothing depends on it.
   useEffect(() => {
     const el = ref.current;
-    if (!el || priority || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !reveal || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (el.getBoundingClientRect().top < innerHeight) return;
     el.dataset.reveal = "wait";
     const observer = new IntersectionObserver(
@@ -47,7 +52,7 @@ export function Photo({ name, sizes, phone, priority, className = "" }: Props) {
       observer.disconnect();
       delete el.dataset.reveal;
     };
-  }, [name, priority]);
+  }, [name, reveal]);
 
   const ready = entry.widths.length > 0;
   const phoneReady = phone && library[phone].widths.length > 0;
@@ -58,8 +63,8 @@ export function Photo({ name, sizes, phone, priority, className = "" }: Props) {
       <div className="photo-inner">
         {ready ? (
           <picture>
-            {phoneReady && !linkBuild && <source media="(max-width: 767px)" type="image/avif" srcSet={set(phone, "avif")} sizes="100vw" />}
-            {phoneReady && <source media="(max-width: 767px)" type="image/webp" srcSet={set(phone, "webp")} sizes="100vw" />}
+            {phoneReady && !linkBuild && <source media={narrow} type="image/avif" srcSet={set(phone, "avif")} sizes="100vw" />}
+            {phoneReady && <source media={narrow} type="image/webp" srcSet={set(phone, "webp")} sizes="100vw" />}
             {!linkBuild && <source type="image/avif" srcSet={set(name, "avif")} sizes={sizes} />}
             <img
               src={`${img}/${name}-${largest}.webp`}

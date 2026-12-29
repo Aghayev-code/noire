@@ -4,10 +4,10 @@ import { expect, test } from "@playwright/test";
 /** The same tests run under a folder when SITE_BASE is set. */
 const at = (path: string) => (process.env.SITE_BASE ?? "/").slice(0, -1) + path;
 
-const paths = ["/", "/menu", "/menu/tea", "/our-story", "/contact", "/nothing-here"];
+const paths = ["/", "/menu", "/menu/tea", "/menu/signature-drinks", "/our-story", "/contact", "/nothing-here"];
 
 for (const path of paths)
-  for (const width of [1440, 768, 390])
+  for (const width of [1440, 768, 390, 320])
     test(`${path} at ${width}px: accessible, no overflow, no errors`, async ({ page }) => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -88,6 +88,61 @@ test("signature drinks scroll sideways on a phone", async ({ page }) => {
   await page.locator(".signature-strip").evaluate((e) => e.scrollTo({ left: e.scrollWidth, behavior: "instant" }));
   await page.locator(".signature-strip").scrollIntoViewIfNeeded();
   await expect(page.getByRole("heading", { name: "After Dark" })).toBeInViewport();
+  const hours = page.getByRole("group", { name: "Choose an hour" });
+  await expect(hours.getByRole("button", { name: /^8 p.m./ })).toHaveAttribute("aria-current", "true");
+  await hours.getByRole("button", { name: /^Noon/ }).click();
+  await expect(page.getByRole("heading", { name: "Midday Tonic" })).toBeInViewport({ ratio: 0.9 });
+  await expect(hours.getByRole("button", { name: /^Noon/ })).toHaveAttribute("aria-current", "true");
+});
+
+test("signature drinks: one counter, uncovered hour by hour on a wide screen", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(at("/"), { waitUntil: "networkidle" });
+  const strip = page.locator(".signature-strip");
+  await expect(strip).toHaveClass(/is-staged/);
+  const uncovered = () => strip.locator(".photo").evaluateAll((ps) => ps.map((p) => getComputedStyle(p).clipPath).filter((c) => !c.includes("100%")).length);
+  const top = await strip.evaluate((e) => e.getBoundingClientRect().top + scrollY);
+  for (const [screens, count] of [[0, 1], [1, 2], [2, 3], [3, 4]]) {
+    await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), top + screens * 900);
+    await expect.poll(uncovered).toBe(count);
+    await expect(strip.locator(".photo").nth(screens)).toBeInViewport({ ratio: 0.95 });
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(strip).not.toHaveClass(/is-staged/);
+});
+
+test("without motion every photograph and word is simply there", async ({ page }) => {
+  const scripts: string[] = [];
+  page.on("request", (r) => /gsap|ScrollTrigger/.test(r.url()) && scripts.push(r.url()));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(at("/"), { waitUntil: "networkidle" });
+  await page.waitForTimeout(1500);
+  expect(scripts).toEqual([]);
+  await expect(page.locator("[data-reveal]")).toHaveCount(0);
+  await expect(page.locator(".is-staged")).toHaveCount(0);
+  await page.locator(".signature-strip li").nth(3).scrollIntoViewIfNeeded();
+  await expect(page.locator(".signature-strip .photo").nth(3)).toBeInViewport();
+});
+
+test("the header leaves while reading down and returns on the way up", async ({ page }) => {
+  await page.goto(at("/our-story"), { waitUntil: "networkidle" });
+  const header = page.locator(".header");
+  await page.mouse.move(600, 400);
+  await page.mouse.wheel(0, 900);
+  await expect(header).toHaveAttribute("data-state", "away");
+  await page.waitForTimeout(500);
+  await page.mouse.wheel(0, -200);
+  await expect(header).toHaveAttribute("data-state", "back");
+  await expect(header).toBeInViewport({ ratio: 0.99 });
+});
+
+test("the address can be copied", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto(at("/contact"), { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Copy address" }).click();
+  await expect(page.getByText("Address copied.")).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("NOIRÉ, Zuid district, 2000 Antwerp, Belgium");
 });
 
 test("newsletter validates", async ({ page }) => {
@@ -102,6 +157,9 @@ test("newsletter validates", async ({ page }) => {
   await expect(field).toHaveAttribute("aria-invalid", "false");
   await page.getByRole("button", { name: "Subscribe" }).click();
   await expect(page.getByText("nothing was sent or stored")).toBeVisible();
+  await expect(page.locator(".sent-address")).toHaveText("ada@example.com");
+  await page.getByRole("button", { name: "Use another address" }).click();
+  await expect(field).toHaveValue("ada@example.com");
 });
 
 test("contact form validates every field, then can be used again", async ({ page }) => {

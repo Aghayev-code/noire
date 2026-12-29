@@ -38,7 +38,7 @@ export default function OurStory() {
           <p>Samples arrive as numbers. We roast them the same way, pour them into the same white bowls, and taste without knowing the farm, the country or the price.</p>
           <p>Only then do we turn the cards over. It keeps the list short and honest: usually five coffees, never more than seven.</p>
         </div>
-        <Photo name="noire-cupping-table-3x2" sizes="(max-width: 767px) 100vw, 75vw" className="story-cupping" />
+        <Photo name="noire-cupping-table-3x2" sizes="(max-width: 767px) 100vw, 75vw" className="story-cupping" reveal />
       </section>
 
       <section className="story-roast caramel" aria-labelledby="roasting">
@@ -61,7 +61,7 @@ export default function OurStory() {
           <h2 id="people" className="display">The people behind the coffee</h2>
           <Photo name="noire-barista-pour-over-4x5" sizes="(max-width: 767px) 86vw, 40vw" className="people-a" />
           <ul>{people.map((p) => <li key={p.role}><h3>{p.role}</h3><p>{p.text}</p></li>)}</ul>
-          <Photo name="noire-roaster-hands-sample-3x2" sizes="(max-width: 767px) 100vw, 50vw" className="people-b" />
+          <Photo name="noire-roaster-hands-sample-3x2" sizes="(max-width: 767px) 100vw, 50vw" className="people-b" reveal />
           <p className="people-end">Come and meet them. <Link to="/contact" viewTransition className="link">Plan your visit</Link></p>
         </div>
       </section>

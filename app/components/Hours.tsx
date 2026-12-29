@@ -10,8 +10,8 @@ function antwerpNow(date: Date) {
   return { day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday")), minutes: Number(get("hour")) * 60 + Number(get("minute")) };
 }
 
-export function Hours() {
-  // Unknown while pre-rendering; filled in once the page runs in a browser.
+/** Unknown while pre-rendering; filled in once the page runs in a browser. */
+function useToday() {
   const [now, setNow] = useState<{ day: number; minutes: number }>();
   useEffect(() => {
     const tick = () => setNow(antwerpNow(new Date()));
@@ -19,21 +19,28 @@ export function Hours() {
     const id = setInterval(tick, 60_000);
     return () => clearInterval(id);
   }, []);
+  if (!now) return {};
+  const row = (day: number) => hours.find((h) => h.days.includes(day % 7))!;
+  const today = row(now.day);
+  const status =
+    now.minutes < today.open ? `Closed now. Opens today at ${clock(today.open)}`
+    : now.minutes < today.close ? `Open now, until ${clock(today.close)}`
+    : `Closed now. Opens tomorrow at ${clock(row(now.day + 1).open)}`;
+  return { today, status };
+}
 
-  const today = now && hours.find((h) => h.days.includes(now.day));
-  const isOpen = now && today && now.minutes >= today.open && now.minutes < today.close;
+export const OpenNow = () => <p className="open-now">{useToday().status ?? "\u00a0"}</p>;
 
+export function Hours() {
+  const { today } = useToday();
   return (
-    <div className="hours">
-      <dl>
-        {hours.map((h) => (
-          <div key={h.label} className={h === today ? "today" : undefined}>
-            <dt>{h.label}{h === today && <span className="visually-hidden"> (today)</span>}</dt>
-            <dd>{clock(h.open)} to {clock(h.close)}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="hours-now">{today ? (isOpen ? `Open now, until ${clock(today.close)}.` : "Closed at the moment.") : "\u00a0"}</p>
-    </div>
+    <dl className="hours">
+      {hours.map((h) => (
+        <div key={h.label} className={h === today ? "today" : undefined}>
+          <dt>{h.label}{h === today && <span className="visually-hidden"> (today)</span>}</dt>
+          <dd>{clock(h.open)} to {clock(h.close)}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

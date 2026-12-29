@@ -1,7 +1,7 @@
 import { ContactForm } from "../components/ContactForm";
-import { Hours } from "../components/Hours";
 import { Photo } from "../components/Photo";
 import { SocialLinks } from "../components/SocialLinks";
+import { Visit } from "../components/Visit";
 import { site, social } from "../data/site";
 import { pageMeta } from "../lib/meta";
 
@@ -17,16 +17,9 @@ export default function Contact() {
           <p>You never need a reservation for a coffee. For anything else, write to us.</p>
         </div>
       </section>
-      <section className="contact-place beige" aria-labelledby="place">
-        <Photo name="noire-exterior-dusk-3x2" sizes="(max-width: 1023px) 100vw, 58vw" priority />
-        <div className="visit-text">
-          <h2 id="place" className="display">Find us</h2>
-          <address>{site.address.map((l) => <span key={l} className="line">{l}</span>)}</address>
-          <Hours />
-          <a className="button" href={site.mapUrl} target="_blank" rel="noreferrer">Get directions</a>
-          <p className="small">NOIRÉ is fictional, so the map opens on the district and not on a door.</p>
-        </div>
-      </section>
+      <Visit id="place" title="Find us" ground="beige" priority>
+        <p className="small">NOIRÉ is fictional, so the map opens on the district and not on a door.</p>
+      </Visit>
       <section className="contact-write espresso" aria-labelledby="write">
         <div className="wrap grid">
           <div className="contact-side">
